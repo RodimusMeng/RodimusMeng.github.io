@@ -18,8 +18,9 @@
 /* Give Orchestra! a modest but distinct project title. */
 .agenda-copy h3{font-size:24px;line-height:1.25;letter-spacing:-.058em}
 
-/* Portrait: match the reference crop, slightly enlarge without changing the hero grid. */
-.portrait{grid-column:9/13;justify-self:center;align-self:center;width:100%;max-width:286px}
+/* Portrait: a wider right column with less space between photo and introduction. */
+.hero-copy{grid-column:1/8}
+.portrait{grid-column:8/13;justify-self:center;align-self:center;width:100%;max-width:350px}
 .portrait-image{position:relative;aspect-ratio:408/482}
 .portrait-image img{position:absolute;left:0;bottom:-2.5%;width:111%;height:auto;max-width:none;object-fit:initial}
-@media(max-width:600px){.portrait{grid-column:1/9;justify-self:start;max-width:240px}.portrait-image{aspect-ratio:408/482}}
+@media(max-width:600px){.hero-copy{grid-column:1/13}.portrait{grid-column:1/13;justify-self:start;max-width:270px}.portrait-image{aspect-ratio:408/482}}
