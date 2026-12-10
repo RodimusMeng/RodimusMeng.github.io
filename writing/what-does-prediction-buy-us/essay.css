@@ -12,14 +12,14 @@
 .essay-byline span + span::before { content: ""; display: inline-block; height: 4px; width: 4px; margin-right: 14px; background: var(--accent); vertical-align: 3px; }
 .essay-prose { padding-top: 37px; }
 .essay-prose p { margin: 0 0 23px; }
-.essay-prose h2 { color: #171717; font-weight: 650; letter-spacing: -.022em; font-size: clamp(27px, 3vw, 32px); line-height: 1.17; margin: 60px 0 24px; }
+.essay-prose h2 { color: #171717; font-weight: 650; letter-spacing: -.022em; font-size: clamp(27px, 3vw, 32px); line-height: 1.17; margin: 39px 0 22px; }
 .essay-prose strong { font-weight: 650; }
 .essay-prose em { font-style: italic; }
 .essay-prose a { color: var(--ink); text-decoration-color: var(--accent); }
 .essay-prose a:hover { color: var(--accent); }
 .essay-aside { margin: 34px 0; padding: 0 0 0 20px; border-left: 2px solid var(--accent); font-size: 17.5px; line-height: 1.75; }
 .essay-aside p { margin: 0; }
-.essay-divider { margin: 68px 0 55px; height: 1px; border: 0; background: var(--rule); }
+.essay-divider { margin: 46px 0 40px; height: 1px; border: 0; background: var(--rule); }
 .essay-divider + h2 { margin-top: 0; }
 .sketch { padding: 26px 0 18px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 38px 0 37px; }
 .sketch svg { width: 100%; max-width: 640px; margin: 0 auto; display: block; height: auto; overflow: visible; font-family: Geist, Helvetica, Arial, sans-serif; }
@@ -32,7 +32,7 @@
 .definitions p { border-top: 1px solid var(--rule); padding-top: 11px; margin: 0; font-size: 15.5px; line-height: 1.65; }
 .definitions p strong { display: inline-block; margin-bottom: 5px; font-weight: 650; }
 .standalone { font-size: 20px; line-height: 1.55; letter-spacing: -.03em; margin-top: 31px !important; margin-bottom: 35px !important; max-width: 640px; }
-.essay-end { color: var(--accent); font-weight: 600; font-size: 22px; margin: 30px 0 65px; line-height: 1; }
+.essay-end { color: var(--accent); font-weight: 600; font-size: 22px; margin: 14px 0 32px; line-height: 1; }
 .previous-essay { border-top: 1px solid var(--rule); padding-top: 25px; }
 .previous-essay .meta-label { margin: 0 0 8px; }
 .previous-essay h3 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; line-height: 1.35; margin: 0 0 7px; }
@@ -47,7 +47,7 @@
   .essay-deck { font-size: 17.5px; margin-bottom: 22px; }
   .essay-prose { padding-top: 27px; }
   .essay-prose p { margin-bottom: 20px; }
-  .essay-prose h2 { margin-top: 46px; margin-bottom: 19px; }
+  .essay-prose h2 { margin-top: 34px; margin-bottom: 19px; }
   .sketch { padding: 19px 0 13px; margin: 31px 0; }
   .sketch figcaption { font-size: 12.5px; margin-top: 10px; text-align: left; }
   .definitions { gap: 14px 18px; }
@@ -59,3 +59,6 @@
   .svg-label { font-size: 20px; }
   .svg-small { font-size: 17px; }
 }
+
+.essay-prose p.short-paragraph { margin-bottom: 9px; }
+@media (max-width:600px){.essay-prose p.short-paragraph{margin-bottom:8px}}

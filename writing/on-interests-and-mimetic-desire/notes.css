@@ -1,0 +1,31 @@
+.mimetic-page .essay-header h1 { max-width: 680px; }
+.mimetic-page .essay-original { display: inline-block; margin-top: 13px; font-size: 13px; color: var(--muted); font-weight: 510; text-decoration: none; }
+.mimetic-page .essay-original:hover { color: var(--accent); }
+.mimetic-page .opening-note { margin: 0 0 30px; padding-left: 17px; font-size: 15.5px; line-height: 1.75; border-color: var(--rule); color: var(--muted); }
+.original-figure { margin: 28px 0 23px; }
+.original-figure img { width: 100%; height: auto; display: block; }
+.original-quote { border-left: 2px solid var(--rule); padding-left: 18px; margin: 0 0 36px; font-family: "PingFang SC","Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: var(--muted); font-size: 15px; line-height: 1.85; letter-spacing: 0; }
+.original-quote p { margin: 0 0 7px; }
+.original-quote footer { text-align: right; font-size: 12.5px; color: var(--muted); }
+.mimetic-page .essay-prose ol,.mimetic-page .essay-prose ul { margin: 0 0 25px; padding-left: 26px; }
+.mimetic-page .essay-prose li { padding-left: 4px; margin: 0 0 9px; }
+.mimetic-page .quiet { color: var(--muted); }
+.mimetic-page .essay-emphasis { color: #9b382b; }
+.essay-question { margin: 31px 0 25px !important; font-size: 19px; line-height: 1.68; letter-spacing: -.01em; }
+.term-note { display: inline; border: 0; padding: 0 0 1px; margin: 0; font: inherit; color: inherit; background: none; text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.term-note:hover,.term-note[aria-expanded="true"] { color: var(--accent); }
+.term-note:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.term-popover[hidden] { display: none; }
+.term-popover { position: fixed; z-index: 20; max-width: min(330px, calc(100vw - 28px)); width: 330px; padding: 15px 16px 14px; background: #fffdf9; color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 7px 24px #27272316; font-size: 14px; line-height: 1.55; letter-spacing: normal; }
+.term-popover-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.term-popover-head strong { font-size: 15px; font-weight: 650; }
+.term-popover-head button { border: 0; background: none; color: var(--muted); cursor: pointer; font: 22px/1 Geist,Arial,sans-serif; }
+.term-popover-head button:focus-visible { outline: 2px solid var(--accent); }
+.term-popover p { margin: 8px 0 0; }
+.term-popover .term-usage { color: var(--muted); }
+.term-popover a { display: inline-block; margin-top: 10px; font-weight: 570; font-size: 13px; }
+@media (max-width:600px) {
+  .original-quote { padding-left: 14px; font-size: 14px; }
+  .mimetic-page .opening-note { font-size: 14.5px; }
+  .essay-question { font-size: 18px; }
+}

@@ -7,7 +7,7 @@
 <meta name="description" content="Andrew Meng on world models, closed-loop problem solving, and learning from experience.">
 <title>What Does Prediction Buy Us? · Andrew Meng</title>
 <link rel="stylesheet" href="../../styles.css?v=editorial-spacing-1">
-<link rel="stylesheet" href="essay.css?v=2">
+<link rel="stylesheet" href="essay.css?v=3">
 </head>
 <body class="essay-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
     <div class="essay-prose">
       <p>In June I turned a course assignment into <a href="../../assets/world-model-survey-june-2026.pdf" target="_blank" rel="noopener">a rather long detour into world models</a>. I was fascinated by intuitive physics, by the idea of an internal model which a machine could run to see what might happen, and by the possibility of building such a model out of things it already knew. I spent quite a bit of time trying to find a thread through these ideas.</p>
 
-      <p>World models fit my taste remarkably well. They still do.</p>
+      <p class="short-paragraph">World models fit my taste remarkably well. They still do.</p>
 
       <p>But there were a number of things I took for granted. My conversations in the lab over the summer were a particularly good way of finding out which ones.</p>
 
@@ -37,9 +37,7 @@
 
       <p>My argument in June was roughly as follows. Robots understand the semantics of a task but are quite bad at manipulating things. Humans have an intuitive understanding of physics. Therefore, if we can build something resembling an intuitive physics engine for a robot, we may solve a great deal of the problem.</p>
 
-      <p>This was a nice story. The trouble with the story is that we skipped a rather important step.</p>
-
-      <p>What exactly is wrong with the robot?</p>
+      <p>This was a nice story. The trouble with the story is that we skipped a rather important step. <br>What exactly is wrong with the robot?</p>
 
       <p>If a robot fails to grasp a cup, it may not know which cup to pick up, it may have approached from the wrong angle, it may not be able to reach the right surface at all, or it may be dealing with a grasp barely represented in its training data. These are quite different problems. Why should we expect the same kind of world model to solve all of them?</p>
 
@@ -104,50 +102,50 @@
 
       <p>Over the last few months I've become quite interested in another kind of problem. How do we build agents which actually get things done, and which get better at getting things done?</p>
 
-      <p>One thing I've learned is that giving an agent more things to do is remarkably easy.</p>
-
-      <p>Giving it more <em>ways of solving the problem</em> is another matter entirely.</p>
+      <p>One thing I've learned is that giving an agent more things to do is remarkably easy. <br>Giving it more <em>ways of solving the problem</em> is another matter entirely.</p>
 
       <p>Suppose an agent has already carried out an experiment. All the numbers required to make the next decision are in the results. It could read each number, explain it, look at the next number, explain that one, and eventually write some new code. Or it could use the results directly in the program which constructs the next solution.</p>
 
       <p>Both are possible. Adding a new way of reading a number doesn't mean that the agent should have to read it again.</p>
 
-      <p>This reminds me of a way of thinking about solving problems I had in high school. I called it KMS-R. It's basically a slightly fancier way of organizing what happens in an ordinary exercise book.</p>
+      <p>This reminds me of a way of thinking about solving problems I had in high school. I think of it now as KMS-R². It's basically a slightly fancier way of organizing what happens in an ordinary exercise book.</p>
 
       <figure class="sketch kms">
-        <svg viewBox="0 0 640 243" role="img" aria-labelledby="kms-title kms-desc">
-          <title id="kms-title">KMS-R</title>
-          <desc id="kms-desc">Knowledge, method and steps inform one another. Review feeds the experience back into the next problem. The arrows serve as a conceptual relationship, not a fixed execution sequence.</desc>
+        <svg viewBox="0 0 640 245" role="img" aria-labelledby="kms-title kms-desc">
+          <title id="kms-title">KMS-R²</title>
+          <desc id="kms-desc">Knowledge, Method and Steps lead to Revision and then Repeat. Repeating the problem tests the revised method.</desc>
           <defs><marker id="kms-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#272723" stroke-width="1.15"/></marker><marker id="kms-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#c63325" stroke-width="1.15"/></marker></defs>
-          <g fill="none" stroke="#272723" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M145 61 H259" marker-end="url(#kms-arrow)"/><path d="M381 61 H495" marker-end="url(#kms-arrow)"/>
-            <path d="M495 80 H382" stroke="#b4b0a6" marker-end="url(#kms-arrow)"/><path d="M259 80 H146" stroke="#b4b0a6" marker-end="url(#kms-arrow)"/>
-            <path d="M551 104 V151 Q551 168 534 168 H392" stroke="#c63325" marker-end="url(#kms-red)"/>
-            <path d="M248 168 H106 Q89 168 89 151 V106" stroke="#c63325" stroke-dasharray="4 4" marker-end="url(#kms-red)"/>
-            <path d="M320 139 V105" stroke="#c63325" stroke-dasharray="4 4" marker-end="url(#kms-red)"/>
+          <g fill="none" stroke="#272723" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M145 71 H259" marker-end="url(#kms-arrow)"/><path d="M381 71 H495" marker-end="url(#kms-arrow)"/>
+            <path d="M551 106 V144 Q551 163 532 163 H516" stroke="#c63325" marker-end="url(#kms-red)"/>
+            <path d="M372 163 H268" stroke="#c63325" marker-end="url(#kms-red)"/>
+            <path d="M124 163 H106 Q89 163 89 146 V108" stroke="#c63325" stroke-dasharray="4 4" marker-end="url(#kms-red)"/>
             <circle cx="89" cy="71" r="36" fill="#fcfbf8"/>
             <circle cx="320" cy="71" r="36" fill="#fcfbf8"/>
             <circle cx="551" cy="71" r="36" fill="#fcfbf8"/>
-            <rect x="248" y="139" width="144" height="58" rx="2" fill="#f6eee8" stroke="#c63325"/>
+            <rect x="372" y="137" width="144" height="52" rx="2" fill="#f6eee8" stroke="#c63325"/>
+            <rect x="124" y="137" width="144" height="52" rx="2" fill="#f6eee8" stroke="#c63325"/>
           </g>
           <g text-anchor="middle" class="svg-label">
             <text x="89" y="82" class="initial">K</text><text x="320" y="82" class="initial">M</text><text x="551" y="82" class="initial">S</text>
             <text x="89" y="18">Knowledge</text><text x="320" y="18">Method</text><text x="551" y="18">Steps</text>
-            <text x="320" y="177" class="red">R · Review</text>
-            <text x="320" y="230" class="svg-small">Experience for the next problem</text>
+            <text x="444" y="169" class="red">R · Revision</text>
+            <text x="196" y="169" class="red">R · Repeat</text>
+            <text x="320" y="228" class="svg-small">Try again. See what changed.</text>
           </g>
         </svg>
-        <figcaption>KMS-R, the way I used to think about learning to solve problems.</figcaption>
+        <figcaption>KMS-R², the way I think about learning to solve problems.</figcaption>
       </figure>
 
       <div class="definitions">
         <p><strong>K · Knowledge</strong><br>What is the question actually testing? What do I have to know to understand it?</p>
         <p><strong>M · Method</strong><br>What approaches have I learned that might work here?</p>
         <p><strong>S · Steps</strong><br>How do I carry the approach through, efficiently and without making a mess?</p>
-        <p><strong>R · Review</strong><br>What worked? What went wrong? How do I solve the next problem better?</p>
+        <p><strong>R · Revision</strong><br>What worked? What went wrong? What should I change?</p>
+        <p><strong>R · Repeat</strong><br>Can I solve it again with what I just learned?</p>
       </div>
 
-      <p>We could think of an agent in much the same way.</p>
+      <p class="short-paragraph">We could think of an agent in much the same way.</p>
 
       <p><strong>Knowledge</strong> includes the agent's understanding of what we want from it. A great deal of work can be wasted on solving a problem no one actually asked it to solve. We have to give it access to the relevant information about the task, and let it discover the things it still needs to know.</p>
 
@@ -161,7 +159,9 @@
 
       <h2>And then we do it again</h2>
 
-      <p>The R is probably the part that interests me the most now. In high school the whole point of this was to get a little better each time. We solved problems, went back to see which steps had made the difference, and used what we learned on the next problem. There is an important difference between <em>having</em> the right answer and getting to it in an efficient way.</p>
+      <p>Revision is probably the part that interests me the most now. In high school the whole point of this was to get a little better each time. We solved problems, went back to see which steps had made the difference, and used what we learned on the next problem. There is an important difference between <em>having</em> the right answer and getting to it in an efficient way.</p>
+
+      <p>And then there is the second R. We used to redo the exercises we got wrong, not just note down the correct solutions. There is a big difference between reading a solution and getting it right yourself the second time. Repeating a problem is how we find out whether a revision has actually improved our way of solving it.</p>
 
       <p>If ten iterations led to a solution and there was a breakthrough on the third and eighth, we want to know what happened on those two iterations. Why did it work? Which earlier experiments did we actually need? And were there things we tried several times even though they were solving the same problem?</p>
 
@@ -185,7 +185,7 @@
           <g fill="#272723"><circle cx="24" cy="76" r="4"/><circle cx="24" cy="205" r="4"/></g>
           <g class="svg-small" text-anchor="middle"><text x="187" y="247">Worked</text><text x="421" y="247">Worked</text></g>
         </svg>
-        <figcaption>Keep the discoveries. Learn which detours can be dropped.</figcaption>
+        <figcaption>Keep the discoveries, drop the unnecessary detours, and try again.</figcaption>
       </figure>
 
       <p>Of course, an experiment that failed may have been exactly the right experiment to try. We should keep that distinction in mind. The point here is to avoid the detours we can already recognize, not to stop exploring. Equally, if an agent achieves a good grasp and then discovers a problem during manipulation, it would be rather silly to have it reinvent the grasp.</p>
@@ -218,8 +218,9 @@
           </g>
           <g stroke="#c63325" fill="none" stroke-width="2.2" stroke-linecap="round">
             <path d="M53 127 H151 M270 132 H370 M538 94 V151"/>
-            <path d="M156 153 Q340 197 502 164" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#analogy-arrow)"/>
-            <path d="M371 153 Q430 173 501 157" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#analogy-arrow)"/>
+            <path d="M156 153 Q300 192 438 170" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path d="M371 153 Q406 161 438 170" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path d="M438 170 Q485 175 516 160" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#analogy-arrow)"/>
           </g>
           <g fill="#c63325">
             <circle cx="53" cy="127" r="5"/><circle cx="151" cy="127" r="5"/><circle cx="270" cy="132" r="5"/><circle cx="370" cy="132" r="5"/><circle cx="538" cy="94" r="5"/><circle cx="538" cy="151" r="5"/>
