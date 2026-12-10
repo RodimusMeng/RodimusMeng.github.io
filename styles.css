@@ -24,3 +24,6 @@
 .portrait-image{position:relative;aspect-ratio:408/482}
 .portrait-image img{position:absolute;left:0;bottom:-2.5%;width:111%;height:auto;max-width:none;object-fit:initial}
 @media(max-width:600px){.hero-copy{grid-column:1/13}.portrait{grid-column:1/13;justify-self:start;max-width:270px}.portrait-image{aspect-ratio:408/482}}
+
+/* Relax title tracking across the editorial system. */
+.hero h1{letter-spacing:-.032em}.section-intro h2{letter-spacing:-.027em}.feature-info h3,.row-main h3,.writing-item h3,.agenda-copy h3{letter-spacing:-.02em}.agenda-copy h3{letter-spacing:-.026em}
