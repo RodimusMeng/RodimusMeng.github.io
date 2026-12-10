@@ -43,13 +43,16 @@
   const usage = document.getElementById("term-usage");
   const wiki = document.getElementById("term-wiki");
   const closeButton = document.getElementById("term-close");
-  let active = null;
+  let active = null, closeTimer = null, suppressFocus = false;
   const triggers = [...document.querySelectorAll(".term-note")];
   triggers.forEach(btn => {
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-controls", "term-popover");
   });
+  function cancelClose() {
+    if (closeTimer !== null) { clearTimeout(closeTimer); closeTimer = null; }
+  }
   function place() {
     if (!active || panel.hidden) return;
     const b = active.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight;
@@ -62,13 +65,20 @@
     panel.style.left = left + "px"; panel.style.top = top + "px";
   }
   function close(restoreFocus = false) {
+    cancelClose();
     if (!active) return;
-    const last = active; active.setAttribute("aria-expanded", "false");
+    const last = active;
+    last.setAttribute("aria-expanded", "false");
     panel.hidden = true; active = null;
-    if (restoreFocus) last.focus({preventScroll:true});
+    if (restoreFocus) {
+      suppressFocus = true;
+      last.focus({preventScroll:true});
+      suppressFocus = false;
+    }
   }
   function open(btn) {
-    if (active === btn) { close(); return; }
+    cancelClose();
+    if (active === btn) return;
     close();
     const n = notes[btn.dataset.term];
     if (!n) return;
@@ -77,13 +87,43 @@
     panel.hidden = false; btn.setAttribute("aria-expanded", "true");
     place();
   }
-  triggers.forEach(btn => btn.addEventListener("click", () => open(btn)));
+  function scheduleClose() {
+    cancelClose();
+    closeTimer = setTimeout(() => {
+      closeTimer = null;
+      if (!active || active.matches(":hover") || panel.matches(":hover") ||
+          active.matches(":focus-visible") || panel.contains(document.activeElement)) return;
+      close();
+    }, 260);
+  }
+  triggers.forEach(btn => {
+    let lastPointer = "";
+    btn.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "touch") open(btn);
+    });
+    btn.addEventListener("pointerleave", e => {
+      if (e.pointerType !== "touch" && active === btn) scheduleClose();
+    });
+    btn.addEventListener("pointerdown", e => { lastPointer = e.pointerType; });
+    btn.addEventListener("focus", () => {
+      if (!suppressFocus && btn.matches(":focus-visible")) open(btn);
+    });
+    btn.addEventListener("blur", scheduleClose);
+    btn.addEventListener("click", e => {
+      if (lastPointer === "touch" && e.detail !== 0 && active === btn) close();
+      else open(btn);
+    });
+  });
+  panel.addEventListener("pointerenter", cancelClose);
+  panel.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") scheduleClose(); });
+  panel.addEventListener("focusin", cancelClose);
+  panel.addEventListener("focusout", scheduleClose);
   closeButton.addEventListener("click", () => close(true));
   document.addEventListener("click", e => {
     if (active && !panel.contains(e.target) && !e.target.closest(".term-note")) close();
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && active) { e.preventDefault(); close(true); }
+    if (e.key === "Escape" && active) { e.preventDefault(); close(panel.contains(document.activeElement) || document.activeElement === active); }
     if (e.key === "Tab" && active && e.target === active && !e.shiftKey) { e.preventDefault(); closeButton.focus(); }
   });
   window.addEventListener("resize", place, {passive:true});

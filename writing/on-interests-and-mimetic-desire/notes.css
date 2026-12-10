@@ -12,7 +12,7 @@
 .mimetic-page .quiet { color: var(--muted); }
 .mimetic-page .essay-emphasis { color: #9b382b; }
 .essay-question { margin: 31px 0 25px !important; font-size: 19px; line-height: 1.68; letter-spacing: -.01em; }
-.term-note { display: inline; border: 0; padding: 0 0 1px; margin: 0; font: inherit; color: inherit; background: none; text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.term-note { display: inline; border: 0; padding: 0 0 1px; margin: 0; font: inherit; color: inherit; background: none; text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: help; }
 .term-note:hover,.term-note[aria-expanded="true"] { color: var(--accent); }
 .term-note:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .term-popover[hidden] { display: none; }
