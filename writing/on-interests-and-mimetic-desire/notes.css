@@ -16,7 +16,7 @@
 .term-note:hover,.term-note[aria-expanded="true"] { color: var(--accent); }
 .term-note:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .term-popover[hidden] { display: none; }
-.term-popover { position: fixed; z-index: 20; max-width: min(330px, calc(100vw - 28px)); width: 330px; padding: 15px 16px 14px; background: #fffdf9; color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 7px 24px #27272316; font-size: 14px; line-height: 1.55; letter-spacing: normal; }
+.term-popover { position: fixed; z-index: 20; max-width: min(330px, calc(100vw - 28px)); width: 330px; padding: 15px 16px 14px; background: #fffdf9; color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 7px 24px #27272316; font-size: 14px; line-height: 1.55; letter-spacing: normal; }
 .term-popover-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
 .term-popover-head strong { font-size: 15px; font-weight: 650; }
 .term-popover-head button { border: 0; background: none; color: var(--muted); cursor: pointer; font: 22px/1 Geist,Arial,sans-serif; }

@@ -1,7 +1,7 @@
 /* The homepage's Swiss editorial language, with a slower reading rhythm. */
 .essay-page { font-size: 17px; letter-spacing: -.014em; line-height: 1.79; }
 .essay-shell { padding-top: 45px; padding-bottom: 76px; }
-.essay { max-width: 712px; margin-inline: auto; }
+.essay { max-width: 780px; margin-inline: auto; }
 .essay-header { padding-bottom: 33px; border-bottom: 1px solid var(--rule); }
 .essay-back { display: inline-block; font-size: 13px; font-weight: 550; margin-bottom: 34px; color: var(--muted); text-decoration: none; }
 .essay-kicker { margin-bottom: 12px; font-size: 12px; }
