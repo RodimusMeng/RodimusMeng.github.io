@@ -33,17 +33,17 @@
 
       <p>But there were a number of things I took for granted. My conversations in the lab over the summer were a particularly good way of finding out which ones.</p>
 
-      <h2>I had an answer before I had a question</h2>
+      <h2>I had a strong assumption before I had a question</h2>
 
       <p>My argument in June was roughly as follows. Robots understand the semantics of a task but are quite bad at manipulating things. Humans have an intuitive understanding of physics. Therefore, if we can build something resembling an intuitive physics engine for a robot, we may solve a great deal of the problem.</p>
 
-      <p>This was a nice story. The trouble with the story is that we skipped a rather important step. <br>What exactly is wrong with the robot?</p>
+      <p>This was a nice story. The trouble with it is that we skipped a rather important step. What exactly is wrong with the robot?</p>
 
       <p>If a robot fails to grasp a cup, it may not know which cup to pick up, it may have approached from the wrong angle, it may not be able to reach the right surface at all, or it may be dealing with a grasp barely represented in its training data. These are quite different problems. Why should we expect the same kind of world model to solve all of them?</p>
 
-      <p>I remember being asked about the problems with world models early in the summer. I said something about the cost of reconstruction, long horizons, and “physical fidelity”. But what exactly did I mean by physical fidelity? Which part of the process was expensive, and what did that expense get us? I knew a fair number of paper titles. I wasn't able to answer these questions very well.</p>
+      <p>I remember being asked about the problems with world models early in the summer. I said something about the cost of reconstruction, long horizons, and “physical fidelity”. But what exactly did I mean by physical fidelity? Which part of the process was expensive, and what did that expense get us? Does the pixel-level “fidelity” really matter, or is there a lot of redundancy? I knew quite a few (actually, not that many) paper titles, but I wasn't able to answer these questions very well.</p>
 
-      <p>Something else struck me. The class of things I had been calling <em>world models</em> included models of the consequences of an action, models which generate a desired future, models used to produce training data, and models which predict things in an abstract space. I liked them all for somewhat similar reasons. That does not mean that they perform the same computation or solve the same problem.</p>
+      <p>Something else struck me. The class of things I had been calling <em>world models</em> included models of the consequences of an action, models which generate a desired future, models used to produce training data, and models which predict things in an abstract space. I liked them all for somewhat similar reasons. That does not mean that they perform the same computation or solve the same problem or should be treated in such an intuitively (and rather naively) uniform way.</p>
 
       <p>And there is a distinction between an interesting piece of cognitive science and an engineering argument. A model of how we make physical judgments does not immediately tell us how best to make a robot manipulate an object. My taste in the former had rather prematurely become my judgment of the latter.</p>
 
@@ -80,7 +80,7 @@
 
       <p><strong>We should be interested in what closes the loop, and how quickly.</strong></p>
 
-      <p>One of the comments I remember from the lab was about cost. Good things are often expensive. What matters is whether we are paying the right price.</p>
+      <p>One of the comments I remember from the lab was about cost. <em><strong>Good things are often expensive. What matters is whether we are paying the right price.</strong></em></p>
 
       <p>Take inference for example. If a robot is going to pick up similar objects in much the same way twenty times, generating a detailed prediction of the world before each action might be a fairly strange thing to do. If it needs to remove one fragile object from a stack in an unfamiliar configuration, on the other hand, the possibility of trying things out in advance looks extremely attractive! Here the cost of imagining a few possible futures may be very small compared with the cost of making a physical mistake.</p>
 
@@ -90,23 +90,17 @@
 
       <p>Incidentally, my own research had been rather open-loop, too. I had read a number of papers to substantiate an idea and had done much too little reproduction and experimentation that might challenge it. I wanted to do world models before I had found a problem for which I knew I needed one.</p>
 
-      <aside class="essay-aside">
-        <p>What I actually like is the idea of <em>reusable knowledge about the world</em>. I am still very fond of the prospect of learning a structured, compositional model and being able to use it to reason about things we have never seen in combination. There is a great deal we cannot learn merely by repeatedly trying things in the real world.</p>
-      </aside>
+      <aside class="essay-aside"><p>What I actually like is the idea of <em>reusable knowledge about the world</em>. I am still very fond of the prospect of learning a structured, compositional model and being able to use it to reason about things we have never seen in combination. There is a great deal we cannot learn merely by repeatedly trying things in the real world.</p></aside>
 
-      <p>So yes, I am still interested in world models. I have just become much more interested in the circumstances under which we would want to use one.</p>
+      <p>So yes, I am still <u>really</u> interested in world models, and it <u>really</u> still remains intriguing to me. I have just become much more interested in the circumstances under which we would want to use which one, and how to develop one that really pays <em>the right price</em> for the <em>right things.</em></p>
 
       <hr class="essay-divider">
 
       <h2>Something from high school</h2>
 
-      <p>Over the last few months I've become quite interested in another kind of problem. How do we build agents which actually get things done, and which get better at getting things done?</p>
+      <p>Over the last few months I've become quite interested in another kind of problem. How can agents get better at solving problems?</p>
 
-      <p>One thing I've learned is that giving an agent more things to do is remarkably easy. <br>Giving it more <em>ways of solving the problem</em> is another matter entirely.</p>
-
-      <p>Suppose an agent has already carried out an experiment. All the numbers required to make the next decision are in the results. It could read each number, explain it, look at the next number, explain that one, and eventually write some new code. Or it could use the results directly in the program which constructs the next solution.</p>
-
-      <p>Both are possible. Adding a new way of reading a number doesn't mean that the agent should have to read it again.</p>
+      <p>One thing I've learned is that giving an agent more things to do is remarkably easy, but giving it more <em>ways of solving the problem</em> is another matter entirely.</p>
 
       <p>This reminds me of a way of thinking about solving problems I had in high school. I think of it now as KMS-R². It's basically a slightly fancier way of organizing what happens in an ordinary exercise book.</p>
 
@@ -147,13 +141,13 @@
 
       <p class="short-paragraph">We could think of an agent in much the same way.</p>
 
-      <p><strong>Knowledge</strong> includes the agent's understanding of what we want from it. A great deal of work can be wasted on solving a problem no one actually asked it to solve. We have to give it access to the relevant information about the task, and let it discover the things it still needs to know.</p>
+      <p><strong>Knowledge</strong> starts with recognizing what a problem is actually testing. “Take the USB drive out” is a semantic description of the task. From it the agent might recognize that it needs knowledge of small-object manipulation, of grasping with opposing fingers, and of moving an object relative to a constrained counterpart. A task which looks nothing like USB extraction may call for much of the same knowledge. The interesting thing here is to identify these underlying problems from the task semantics, and use them to find relevant methods and experiences.</p>
 
-      <p><strong>Method</strong> is what I find particularly interesting about skill libraries. Imagine you have a library of functions which another agent has developed from successful work, along with examples of when and how it used them. The new agent could import the code, look at the previous example, make a few adjustments and actually put it to work. That seems much more interesting than a library full of instructions to write the same code.</p>
+      <p><strong>Method</strong> brings up a question of granularity. A numerical routine that fits contact points to object geometry, a skill that uses it to construct a grasp, and a method for manipulating an object while maintaining that grasp are useful at rather different levels. The first might participate in many different skills, and the last might itself compose several of them. I am interested in how we can get this kind of organization to emerge from the problems an agent has actually solved.</p>
 
-      <p><strong>Steps</strong> are equally important. Even when a method is good, there may be a bit of friction in every attempt to apply it, from looking for the right data to recovering a previously generated result. A good workbench takes care of much of that. A task guide might show the usual way through a kind of problem. It is nice to have such a guide. It is considerably less nice to be obliged to stop halfway through an experiment and file a report because the guide said so.</p>
+      <p><strong>Steps</strong> are where the design of a workbench becomes particularly important. I want a problem-solving program, rather than a chain of predefined tool calls, to be the natural unit of execution. An agent can take an actual trajectory and contact records, use ordinary numerical code to construct a correction, and turn the result directly into a control that can be physically tested. The large arrays and intermediate results stay in the workbench, where subsequent programs can use them without having to reproduce them in the model's context. A successful local experiment can become the starting point for further work. The surrounding system takes care of binding the data and artifacts, executing the program and preserving its results. What to compute, what to change, and which experiments are worth doing should remain with the agent. A task guide can give it a familiar route without prescribing the course of its work.</p>
 
-      <p>Also, K, M and S are not meant to be consecutive stages. We learn a surprising amount about a problem while actually trying to solve it. The thing we discover can change our understanding of the question, the method, or both.</p>
+      <p>Also, K, M and S are not necessarily meant to be consecutive stages. We learn a surprising amount about a problem while actually trying to solve it. The thing we discover can change our understanding of the question, the method, or both.</p>
 
       <p class="standalone"><strong>Don't make solving a problem more cumbersome in the name of getting better at solving problems.</strong></p>
 
@@ -231,13 +225,20 @@
 
       <p>In the same way we can keep an experience of solving a task rather concretely. What was the original problem, under what conditions did we solve it, what program or method worked, and what actually happened when we tried it? The next agent should be able to take a few such experiences and <strong>actively reason about the similarities and differences</strong> with its new problem. It should be allowed to combine them, take just one particular bit of a solution, or decide that none of them really applies.</p>
 
-      <p>Rather than trying to get a beautiful general description out of every task, I would like the general methods to emerge <em>from</em> these concrete experiences. Perhaps we will discover after using several of them that a particular idea recurs. Now we have an actual reason to make a reusable program out of it.</p>
+      <p>This is where I think the formation of skills becomes a genuinely interesting problem.</p>
+
+      <p>Suppose two successful manipulations of different small objects were both made possible by finding opposing contact surfaces and aligning the finger pads to them. The wrist poses and joint trajectories might be completely different. What recurs is a relationship between the hand and the object, and a way of constructing actions from that relationship. I would like the agent to recognize this recurring structure, separate it from the particular geometry of the two scenes, and turn the working computation into a parameterized skill. Then try it on a third object. If it works, we have learned a little more about its generality. If it only works when both contact surfaces can be reached, we also learn something quite useful about its boundaries.</p>
+
+      <p>Over time, some of the resulting skills might become ordinary numerical functions, while others remain methods for solving a fairly specific physical problem. Several of these might be composed into a higher-level skill or task guide. We could keep the concrete task experiences alongside all of them, rather than replacing those experiences with our current abstraction of them. The same piece of experience can be useful at several levels.</p>
+
+      <p>I find this more promising than expecting an agent to produce a general method at the end of every task. The library itself could evolve through repeated applications and new combinations of existing skills. It is particularly intriguing to me how far we can generalize a method without losing the very physical relationships that made it work in the first place.</p>
 
       <p>And if we get better at doing these things, we will also get better at knowing when we have a reason to use a world model. Sometimes we will want to predict something. Sometimes we will want to try something. Sometimes we have already seen enough to know what to do.</p>
 
       <p>There seems to be quite a lot of intelligence in that.</p>
 
       <div class="essay-end">∎</div>
+
       <section class="previous-essay" aria-label="Related writing">
         <p class="meta-label">The June essay</p>
         <h3><a href="../../assets/world-model-survey-june-2026.pdf" target="_blank" rel="noopener">Physical Reasoning as the Bottleneck of Embodied Manipulation</a></h3>
